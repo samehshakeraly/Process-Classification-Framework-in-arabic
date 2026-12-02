@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add("pre");setTimeout(function(){document.documentElement.classList.remove("pre")},1500)</script>
 <title>إطار تصنيف العمليات PCF في القطاع الخيري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -357,6 +358,7 @@ html{scroll-behavior:auto}
 @media(max-width:900px){.i3{grid-template-columns:minmax(0,1fr)}}
 .src{margin:18px 0 0;font-size:14px;color:var(--mute)}
 .src a{color:inherit}
+.pre #ops a,.pre #sup a{opacity:0}
 </style>
 </head>
 <body>
@@ -382,9 +384,9 @@ html{scroll-behavior:auto}
 <p class="sub rv">النسخة العربية من <span dir="ltr">APQC Process Classification Framework (PCF)®</span> — الإصدار 8.0</p>
 <div class="map" aria-label="خريطة الفئات الثلاث عشرة">
 <div class="mlabel" id="l1">العمليات التشغيلية</div>
-<div class="ops" id="ops"></div>
+<div class="ops" id="ops"><a class="chev" href="#c-1"><b>1.0</b><span>تطوير الرؤية والاستراتيجية</span><small>130 عنصراً</small></a><a class="chev" href="#c-2"><b>2.0</b><span>تطوير المشاريع الخيرية والخدمات وإدارتها</span><small>107 عنصراً</small></a><a class="chev" href="#c-3"><b>3.0</b><span>تسويق المشاريع وتنمية الموارد</span><small>210 عنصراً</small></a><a class="chev" href="#c-4"><b>4.0</b><span>إدارة سلسلة إمداد المساعدات العينية</span><small>172 عنصراً</small></a><a class="chev" href="#c-5"><b>5.0</b><span>تنفيذ المشاريع وتقديم الخدمات</span><small>72 عنصراً</small></a><a class="chev" href="#c-6"><b>6.0</b><span>خدمة المتبرعين والمستفيدين</span><small>98 عنصراً</small></a></div>
 <div class="mlabel" id="l2">عمليات الإدارة والخدمات المساندة</div>
-<div class="sup" id="sup"></div>
+<div class="sup" id="sup"><a class="" href="#c-7"><b>7.0</b><span>تطوير الموارد البشرية وإدارتها</span><small>165 عنصراً</small></a><a class="" href="#c-8"><b>8.0</b><span>إدارة تقنية المعلومات</span><small>325 عنصراً</small></a><a class="" href="#c-9"><b>9.0</b><span>إدارة الموارد المالية</span><small>271 عنصراً</small></a><a class="" href="#c-10"><b>10.0</b><span>اقتناء الأصول وإنشاؤها وإدارتها</span><small>91 عنصراً</small></a><a class="" href="#c-11"><b>11.0</b><span>إدارة المخاطر المؤسسية والامتثال والتصحيح والمرونة</span><small>56 عنصراً</small></a><a class="" href="#c-12"><b>12.0</b><span>إدارة العلاقات الخارجية</span><small>54 عنصراً</small></a><a class="" href="#c-13"><b>13.0</b><span>تطوير القدرات المؤسسية وإدارتها</span><small>270 عنصراً</small></a></div>
 <p class="hint">اضغط أي فئة لفتح عملياتها في الفهرس.</p>
 </div>
 <div class="stats">
@@ -626,10 +628,10 @@ $('#list').addEventListener('click',ev=>{
 function build(){
   const L1=D.filter(e=>e.l===1),cnt=n=>D.filter(e=>e.h.split('.')[0]==n).length;
   const tile=(e,cls)=>{const n=e.h.split('.')[0];return `<a class="${cls}" href="#c-${n}"><b>${n}.0</b><span>${esc(e.ar)}</span><small>${cnt(n)} عنصراً</small></a>`};
-  $('#ops').innerHTML=L1.slice(0,6).map(e=>tile(e,'chev')).join('');
-  $('#sup').innerHTML=L1.slice(6).map(e=>tile(e,'')).join('');
+  if(!$('#ops').children.length)$('#ops').innerHTML=L1.slice(0,6).map(e=>tile(e,'chev')).join('');
+  if(!$('#sup').children.length)$('#sup').innerHTML=L1.slice(6).map(e=>tile(e,'')).join('');
   $('#cats').innerHTML=L1.map(e=>{const n=e.h.split('.')[0];return `<button role="tab" data-c="${n}" aria-current="${n==cat}"><b>${n}.0</b>${esc(e.ar)}</button>`}).join('')+`<button role="tab" class="axc" data-c="ax" aria-current="${cat==='ax'}"><b>ملحق</b>الملحق الخيري (مسودة)</button>`;
-  drawAx();intro();route(true);
+  drawAx();if(AN)gsap.from('.cats button',{opacity:0,x:16,duration:.4,stagger:.03,scrollTrigger:{trigger:'#browse',start:'top 75%',once:true}});route(true);
 }
 function route(init){if(!D.length)return;const m=location.hash.match(/^#c-(\d{1,2})$/),x=location.hash.match(/^#(e-[\d-]+)$/);
   if(x){const e=D.find(d=>eid(d)===x[1]);if(e){go(e);return}}
@@ -642,6 +644,7 @@ $('#sc').addEventListener('click',()=>{scope=!scope;$('#sc').setAttribute('aria-
 let tq;$('#q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(render,180)});
 
 function intro(){
+  const late=!document.documentElement.classList.contains('pre');document.documentElement.classList.remove('pre');
   if(!window.gsap)return;
   gsap.registerPlugin(ScrollTrigger);
   const mm=gsap.matchMedia();
@@ -649,18 +652,17 @@ function intro(){
     const tl=gsap.timeline({defaults:{ease:'power3.out'}});
     tl.from('.hero h1',{y:24,opacity:0,duration:.8})
       .from('.hero .sub',{y:14,opacity:0,duration:.6},'-=.45')
-      .fromTo('#l1',{'--s':0},{'--s':1,duration:.6},'-=.2')
-      .from('#ops .chev',{xPercent:40,opacity:0,duration:.6,stagger:.09},'<')
-      .fromTo('#l2',{'--s':0},{'--s':1,duration:.6},'-=.3')
-      .from('#sup a',{y:30,opacity:0,duration:.55,stagger:.06},'<')
-      .from('.hint',{opacity:0,duration:.4});
+      .fromTo('#l1',{'--s':0},{'--s':1,duration:.6},'-=.2');
+    if(!late)tl.from('#ops .chev',{xPercent:40,opacity:0,duration:.6,stagger:.09},'<');
+    tl.fromTo('#l2',{'--s':0},{'--s':1,duration:.6},late?'<':'-=.3');
+    if(!late)tl.from('#sup a',{y:30,opacity:0,duration:.55,stagger:.06},'<');
+    tl.from('.hint',{opacity:0,duration:.4});
     document.querySelectorAll('.stats strong').forEach(el=>{
       const o={v:0},n=+el.dataset.n;
       gsap.to(o,{v:n,duration:1.6,ease:'power2.out',snap:{v:1},onUpdate:()=>el.textContent=o.v,scrollTrigger:{trigger:'.stats',start:'top 90%',once:true}});
     });
     gsap.set('.rv:not(.hero .rv)',{opacity:0,y:28});
     ScrollTrigger.batch('.rv:not(.hero .rv)',{start:'top 88%',once:true,onEnter:b=>{const vis=b.filter(el=>el.getBoundingClientRect().bottom>0);gsap.set(b.filter(el=>!vis.includes(el)),{opacity:1,y:0});gsap.to(vis,{opacity:1,y:0,duration:.6,stagger:.06,ease:'power2.out'})}});
-    gsap.from('.cats button',{opacity:0,x:16,duration:.4,stagger:.03,scrollTrigger:{trigger:'#browse',start:'top 75%',once:true}});
     const cmp=document.querySelector('.cmp');
     if(cmp){
       const st=()=>({trigger:cmp,start:'top 86%',once:true});
@@ -683,7 +685,8 @@ function drawDict(){
   $('#dlist').innerHTML=`<p class="meta">${hit.length} مصطلحاً من ${DC.length}</p>`+(hit.length?G.filter(g=>hit.some(x=>x.g===g)).map(g=>`<h3>${esc(g)}</h3>`+hit.filter(x=>x.g===g).map(x=>`<div class="drow"><span class="dar">${hl(x.ar,q)}</span><span class="den">${hl(x.en,q)}</span>${x.why?`<span class="why">${hl(x.why,q)}</span>`:''}</div>`).join('')).join(''):'<p class="empty">لا نتائج في القاموس.</p>');
   if(window.ScrollTrigger)requestAnimationFrame(()=>ScrollTrigger.refresh());
 }
-fetch('dict.json').then(r=>r.json()).then(d=>{DC=d;
+const getJSON=(u,n=3)=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>n>1?new Promise(r=>setTimeout(r,1500)).then(()=>getJSON(u,n-1)):Promise.reject(e));
+getJSON('dict.json').then(d=>{DC=d;
   const G=[...new Set(DC.map(x=>x.g))];
   $('#dg').innerHTML=[['','الكل']].concat(G.map(g=>[g,g])).map(([v,t])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${v===dgrp}">${esc(t)}</button>`).join('');
   $('#dg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dgrp=b.dataset.v;document.querySelectorAll('#dg .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawDict()});
@@ -691,7 +694,9 @@ fetch('dict.json').then(r=>r.json()).then(d=>{DC=d;
   drawDict();
 }).catch(()=>{$('#dlist').innerHTML='<p class="empty">تعذّر تحميل القاموس. أعد تحميل الصفحة.</p>'});
 
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;drawEx();build()}).catch(()=>{$('#list').innerHTML='<p class="empty">تعذّر تحميل الإطار. أعد تحميل الصفحة.</p>'});
+function loadD(){$('#list').innerHTML='<p class="empty">جارٍ تحميل الإطار…</p>';
+  getJSON('data.json').then(d=>{D=d;try{drawEx()}catch(e){console.error(e)}build()},()=>{$('#list').innerHTML='<p class="empty">تعذّر تحميل الإطار. <button class="chip" id="rl" type="button">أعد المحاولة</button></p>';$('#rl').onclick=loadD})}
+loadD();
 
 /* ===== header v2 ===== */
 const HD=$('header'),MB=$('#mb'),MP=$('#mp'),SCR=$('#scrim'),DDB=$('#ddb'),DDM=$('#ddm'),IND=$('.hn .ind');
@@ -778,6 +783,7 @@ const FILES={xlsx:['/_blob/07dd7a9d5719c41dc0ccbd03db71fa1d','إطار-تصني�
     try{const blob=await (await fetch(f[0])).blob();await dl.save({filename:f[1],data:blob});toast('تم حفظ الملف')}
     catch(err){if(err&&err.code==='declined')return;toast('تعذّر التنزيل في هذا العرض')}});
 }catch(e){}})();
+intro();
 }
 </script>
 </body>
