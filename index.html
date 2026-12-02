@@ -300,6 +300,29 @@ html{scroll-behavior:auto}
 #lv::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;font-size:13.5px}
 }
+.rdh{margin-top:38px;font-size:21px}
+.readn{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
+.readn li{border-inline-start:4px solid var(--teal);padding:2px 18px 4px}
+.readn b{display:block;font:700 17px "Somar Sans",Tajawal,sans-serif;color:var(--slate);margin-bottom:4px}
+.readn p{margin:0;color:var(--mute);font-size:15.5px}
+.readn a{color:inherit;text-decoration-color:var(--teal);text-underline-offset:4px}
+@media(max-width:900px){.readn{grid-template-columns:minmax(0,1fr)}}
+.lognote{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.cmp{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.cmp .cl{display:block;font:600 13px "Somar Sans",Tajawal,sans-serif;color:var(--mute);margin-bottom:8px}
+.cmp .cgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px 12px}
+.cmp .cg{display:flex;align-items:center;gap:10px}
+.cmp svg{flex:none;display:block;width:58px;height:58px;overflow:visible}
+.cmp line{stroke-linecap:round}
+.cmp .c1 line{stroke:var(--coral);stroke-width:1.3}
+.cmp .c2 line{stroke:var(--teal);stroke-width:2.6}
+.cmp circle{fill:var(--slate)}
+.cmp circle.hub{fill:var(--teal)}
+.cmp .ct{display:block}
+.cmp strong{display:block;font:800 25px/1.1 "Somar Sans",Tajawal,sans-serif}
+.cmp .c1 strong{color:light-dark(#b8605e,#EC8F8D)}
+.cmp .c2 strong{color:light-dark(#357f75,#5fbfb1)}
+.cmp small{display:block;font-size:12.5px;line-height:1.45;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -355,11 +378,11 @@ html{scroll-behavior:auto}
 <p class="lead rv">لا يحدد إطار تصنيف العمليات PCF طريقة أداء العمل. وظيفته أن يمنح كل عملية اسماً ورقماً ثابتين، تُبنى عليهما إدارتها وقياسها وتطويرها. وتجني الجهة التي تعتمده عائداً في سبعة جوانب:</p>
 <ol class="vals">
 <li class="rv"><b>لغة مؤسسية موحّدة</b><p>تتفق الإدارات على تسمية واحدة لكل عملية. فيتحول النقاش من الاختلاف على ماهية العمل إلى التركيز على جودة أدائه.</p></li>
-<li class="rv"><b>كشف الفجوات التشغيلية</b><p>تُعرض أعمال الجهة على خريطة شاملة للعمليات. فتظهر الأعمال التي لا مالك لها، كقياس استبقاء المتبرعين ومعالجة الشكاوى وتقييم الأثر، وهي فجوات لا يكشفها الهيكل التنظيمي.</p></li>
-<li class="rv"><b>قياس قابل للمقارنة</b><p>الأرقام المرجعية للعمليات ثابتة في كل اللغات. فتقيس الجهة أداءها ومؤشراتها على أساس مشترك، وتقارن نفسها بغيرها من الجهات مقارنة عادلة.</p></li>
+<li class="rv"><b>كشف الفجوات التشغيلية</b><p>تُعرض أعمال الجهة على تصنيف شامل للعمليات. فتظهر الأعمال التي لا مالك لها، كقياس استبقاء المتبرعين ومعالجة الشكاوى وتقييم الأثر، وهي فجوات لا يكشفها الهيكل التنظيمي.</p></li>
+<li class="rv"><b>قياس قابل للمقارنة</b><p>الأرقام المرجعية للعمليات ثابتة في كل اللغات. فتقيس الجهة أداءها ومؤشراتها على أساس مشترك، وتقارن نفسها بغيرها من الجهات مقارنة عادلة.</p><div class="cmp" role="img" aria-label="عشر جهات تقارن أداءها: 45 مقارنة ثنائية بلا إطار مشترك، وعشر عمليات ربط فقط مع الإطار"><span class="cl">عشر جهات تقارن أداءها</span><div class="cgs"><div class="cg c1"><svg viewBox="0 0 120 120" aria-hidden="true"><line x1="60" y1="12" x2="88.2" y2="21.2"/><line x1="60" y1="12" x2="105.7" y2="45.2"/><line x1="60" y1="12" x2="105.7" y2="74.8"/><line x1="60" y1="12" x2="88.2" y2="98.8"/><line x1="60" y1="12" x2="60" y2="108"/><line x1="60" y1="12" x2="31.8" y2="98.8"/><line x1="60" y1="12" x2="14.3" y2="74.8"/><line x1="60" y1="12" x2="14.3" y2="45.2"/><line x1="60" y1="12" x2="31.8" y2="21.2"/><line x1="88.2" y1="21.2" x2="105.7" y2="45.2"/><line x1="88.2" y1="21.2" x2="105.7" y2="74.8"/><line x1="88.2" y1="21.2" x2="88.2" y2="98.8"/><line x1="88.2" y1="21.2" x2="60" y2="108"/><line x1="88.2" y1="21.2" x2="31.8" y2="98.8"/><line x1="88.2" y1="21.2" x2="14.3" y2="74.8"/><line x1="88.2" y1="21.2" x2="14.3" y2="45.2"/><line x1="88.2" y1="21.2" x2="31.8" y2="21.2"/><line x1="105.7" y1="45.2" x2="105.7" y2="74.8"/><line x1="105.7" y1="45.2" x2="88.2" y2="98.8"/><line x1="105.7" y1="45.2" x2="60" y2="108"/><line x1="105.7" y1="45.2" x2="31.8" y2="98.8"/><line x1="105.7" y1="45.2" x2="14.3" y2="74.8"/><line x1="105.7" y1="45.2" x2="14.3" y2="45.2"/><line x1="105.7" y1="45.2" x2="31.8" y2="21.2"/><line x1="105.7" y1="74.8" x2="88.2" y2="98.8"/><line x1="105.7" y1="74.8" x2="60" y2="108"/><line x1="105.7" y1="74.8" x2="31.8" y2="98.8"/><line x1="105.7" y1="74.8" x2="14.3" y2="74.8"/><line x1="105.7" y1="74.8" x2="14.3" y2="45.2"/><line x1="105.7" y1="74.8" x2="31.8" y2="21.2"/><line x1="88.2" y1="98.8" x2="60" y2="108"/><line x1="88.2" y1="98.8" x2="31.8" y2="98.8"/><line x1="88.2" y1="98.8" x2="14.3" y2="74.8"/><line x1="88.2" y1="98.8" x2="14.3" y2="45.2"/><line x1="88.2" y1="98.8" x2="31.8" y2="21.2"/><line x1="60" y1="108" x2="31.8" y2="98.8"/><line x1="60" y1="108" x2="14.3" y2="74.8"/><line x1="60" y1="108" x2="14.3" y2="45.2"/><line x1="60" y1="108" x2="31.8" y2="21.2"/><line x1="31.8" y1="98.8" x2="14.3" y2="74.8"/><line x1="31.8" y1="98.8" x2="14.3" y2="45.2"/><line x1="31.8" y1="98.8" x2="31.8" y2="21.2"/><line x1="14.3" y1="74.8" x2="14.3" y2="45.2"/><line x1="14.3" y1="74.8" x2="31.8" y2="21.2"/><line x1="14.3" y1="45.2" x2="31.8" y2="21.2"/><circle cx="60" cy="12" r="5.6"/><circle cx="88.2" cy="21.2" r="5.6"/><circle cx="105.7" cy="45.2" r="5.6"/><circle cx="105.7" cy="74.8" r="5.6"/><circle cx="88.2" cy="98.8" r="5.6"/><circle cx="60" cy="108" r="5.6"/><circle cx="31.8" cy="98.8" r="5.6"/><circle cx="14.3" cy="74.8" r="5.6"/><circle cx="14.3" cy="45.2" r="5.6"/><circle cx="31.8" cy="21.2" r="5.6"/></svg><span class="ct"><strong data-n="45">45</strong><small>مقارنة ثنائية بلا إطار</small></span></div><div class="cg c2"><svg viewBox="0 0 120 120" aria-hidden="true"><line x1="60" y1="45" x2="60" y2="12"/><line x1="68.8" y1="47.9" x2="88.2" y2="21.2"/><line x1="74.3" y1="55.4" x2="105.7" y2="45.2"/><line x1="74.3" y1="64.6" x2="105.7" y2="74.8"/><line x1="68.8" y1="72.1" x2="88.2" y2="98.8"/><line x1="60" y1="75" x2="60" y2="108"/><line x1="51.2" y1="72.1" x2="31.8" y2="98.8"/><line x1="45.7" y1="64.6" x2="14.3" y2="74.8"/><line x1="45.7" y1="55.4" x2="14.3" y2="45.2"/><line x1="51.2" y1="47.9" x2="31.8" y2="21.2"/><circle cx="60" cy="12" r="5.6"/><circle cx="88.2" cy="21.2" r="5.6"/><circle cx="105.7" cy="45.2" r="5.6"/><circle cx="105.7" cy="74.8" r="5.6"/><circle cx="88.2" cy="98.8" r="5.6"/><circle cx="60" cy="108" r="5.6"/><circle cx="31.8" cy="98.8" r="5.6"/><circle cx="14.3" cy="74.8" r="5.6"/><circle cx="14.3" cy="45.2" r="5.6"/><circle cx="31.8" cy="21.2" r="5.6"/><circle class="hub" cx="60" cy="60" r="15"/></svg><span class="ct"><strong data-n="10">10</strong><small>عمليات ربط مع الإطار</small></span></div></div></div></li>
 <li class="rv"><b>مرجعية للأنظمة الإدارية</b><p>يصبح الإطار أساساً واحداً لأدوات الإدارة كلها: الأوصاف الوظيفية ومصفوفة المسؤوليات، ومؤشرات الأداء، وسجل المخاطر، ومتطلبات الأنظمة التقنية، وملفات الجودة والتميز المؤسسي. فلا تُبنى كل أداة على تصنيف جديد.</p></li>
 <li class="rv"><b>استدامة المعرفة المؤسسية</b><p>توثيق العمليات وربطها بمالكيها يحفظ الخبرة من الضياع عند انتقال الموظفين أو إعادة الهيكلة، ويجعل التسليم والاستلام منضبطين.</p></li>
-<li class="rv"><b>توجيه التحول الرقمي</b><p>تُقرأ خريطة العمليات بمعايير التكرار والاعتماد على البيانات والجهد المستهلك. فتُحدَّد أولويات الأتمتة وتوظيف الذكاء الاصطناعي على أساس منهجي لا اجتهادي.</p></li>
+<li class="rv"><b>توجيه التحول الرقمي</b><p>يُقرأ تصنيف العمليات بمعايير التكرار والاعتماد على البيانات والجهد المستهلك. فتُحدَّد أولويات الأتمتة وتوظيف الذكاء الاصطناعي على أساس منهجي لا اجتهادي.</p></li>
 <li class="rv"><b>تعزيز الحوكمة والثقة</b><p>توثيق العمليات وفق إطار دولي معتمد يرسّخ الشفافية أمام المتبرعين والجهات الرقابية، ويعكس الاحترافية التي يقوم عليها العمل الخيري.</p></li>
 <li class="rv vnote"><b>منهجية التطبيق</b><p>يُطبَّق الإطار تدريجياً، لا دفعة واحدة. تبدأ الجهة بالمستويات الثلاثة الأولى في الفئات الأوثق صلة بعملها، ثم تتعمق في التفاصيل حيث تقتضي الحاجة.</p></li>
 </ol>
@@ -376,10 +399,11 @@ html{scroll-behavior:auto}
 <li class="rv"><b>لغة العمل الخيري لا لغة الشركات</b><p>العميل في الإطار متبرع في تنمية الموارد ومستفيد في التنفيذ، والمبيعات تنمية موارد، والمنتج مشروع خيري، والمساهمون جمعية عمومية أو مجلس أمناء. أما <code>Project</code> فصار «مشروعاً داخلياً» حتى لا يختلط بالمشروع الخيري.</p></li>
 <li class="rv"><b>لا اختلاق لما لا مقابل له</b><p>البنود التي لا نظير لها في العمل الخيري، كالتغليف والضمان والتحوط المالي والجمارك، تُرجمت بمصطلحاتها المهنية المعروفة، دون أن يُصنع لها معنى خيري.</p></li>
 <li class="rv"><b>الإضافة منفصلة عن الأصل</b><p>عمليات الزكاة والكفالة والأموال المقيدة والمتطوعين ورعاية المتبرع جاءت في ملحق مستقل، مرقّم في النطاق الذي تحجزه APQC للتخصيص، ومميَّز بلونه عن محتوى الإطار.</p></li>
+<li class="rv"><b>على منهج النسخ القطاعية</b><p>تصدر APQC نسخاً من الإطار لقطاعات بعينها، تُبقي فيها الهيكل والأرقام المرجعية وتفصّل حيث يحتاج القطاع. وعلى هذا المنهج جاءت هذه الترجمة: الأرقام كما هي، والتسميات بلغة العمل الخيري، والإضافة في ملحق. وهي عمل مستقل ليس من إصدارات APQC.</p></li>
 </ul>
 <div class="side">
 <div class="card rv"><h3>بطاقة الإصدار</h3><dl>
-<dt>الإصدار</dt><dd>الأول (تحديث 1.2) — ديسمبر 2026</dd>
+<dt>الإصدار</dt><dd>الأول (تحديث 1.3) — ديسمبر 2026</dd>
 <dt>المصدر</dt><dd><span dir="ltr">APQC PCF Cross-Industry 8.0</span> (فبراير 2026)</dd>
 <dt>العناصر</dt><dd>2021 عنصراً في 13 فئة وخمسة مستويات</dd>
 <dt>الملحق</dt><dd>5 مجموعات عمليات — مسودة قيد المراجعة</dd>
@@ -389,10 +413,12 @@ html{scroll-behavior:auto}
 </dl></div>
 <div class="card rv waqf"><div class="wt">هذه الترجمة وقفٌ لله تعالى</div><div class="wd">تمّ إنجازها عبر استخدام أدوات الذكاء الاصطناعي<br>أحد مشاريع <b>سامح شاكر عبد العزيز</b> الخيرية</div><div class="wh" dir="ltr">@samehshakeraly</div></div>
 <div class="card rv"><h3>سجل الإصدارات</h3><ol class="log">
+<li><b>1.3 · 2 ديسمبر 2026</b><span>العنوان «إطار تصنيف العمليات PCF في القطاع الخيري»، قسم «العائد المؤسسي من تطبيق الإطار»، أمثلة عملية جديدة، فهرس وغلاف لملف PDF، وملاحظات «كيف تقرأ الإطار» وسياسة الإصدارات.</span></li>
 <li><b>1.2 · 2 ديسمبر 2026</b><span>رابط مباشر لكل عنصر وزر لنسخه برقمه، علامة «مكيّف» تُظهر المعنى الحرفي، بحث مرتب ويمكن حصره في فئة، وملف PDF للطباعة.</span></li>
 <li><b>1.1 · 2 ديسمبر 2026</b><span>تصحيح 199 عنصراً بعد مراجعة نقدية للترجمة، الملحق في الفهرس والبحث، قسم القاموس، وملف Excel بورقة الإسناد.</span></li>
 <li><b>1.0 · 1 ديسمبر 2026</b><span>الإصدار الأول: ترجمة إطار تصنيف العمليات PCF الأصلي كاملاً بعناصره الـ2021، وملحق خيري من خمس مجموعات (مسودة).</span></li>
-</ol></div>
+</ol>
+<p class="lognote">رقم إصدار الأصل من ثلاث خانات: الجيل، ثم التحديث داخل الجيل، ثم التصحيحات. هذه الترجمة مبنية على الإصدار 8.0، وتنتقل إلى إصدار أحدث حين يضيف ما يحتاجه القطاع، ويُعرف الجديد فيه بمقارنة الأرقام المرجعية.</p></div>
 </div>
 </div>
 </div></section>
@@ -404,7 +430,14 @@ html{scroll-behavior:auto}
 <div class="rv"><h3>ابحث بأي لغة</h3><p>اكتب كلمة عربية أو إنجليزية أو رقماً مرجعياً مثل 10002. النتائج مرتبة: التطابق التام أولاً ثم المستويات العليا.</p></div>
 <div class="rv"><h3>تحكّم في العمق</h3><p>اعرض المستوى الذي تحتاجه، من الفئات حتى المهام التفصيلية.</p></div>
 <div class="rv"><h3>طبّق ما تعلّمته</h3><p>حمّل ملف Excel أو PDF، واربط عملياتك بالأرقام المرجعية الثابتة.</p></div>
-</div></div></section>
+</div>
+<h3 class="rv rdh">كيف تقرأ الإطار</h3>
+<ul class="readn">
+<li class="rv"><b>الترقيم تصنيف لا تسلسل</b><p>ترتيب العناصر في الإطار لا يعني ترتيب تنفيذها. فأنشطة العملية الواحدة تُؤدّى بالترتيب الذي يناسب الجهة، ولا يلزم البدء بأولها رقماً.</p></li>
+<li class="rv"><b>تصنيف لا خريطة سير</b><p>الإطار يسمّي العمليات ويبوّبها، ولا يرسم كيف ينتقل العمل بينها. خرائط سير العمل تُبنى فوقه، ومثال <a href="#examples">«رحلة تبرع واحد»</a> واحدة منها.</p></li>
+<li class="rv"><b>المستويات غير متساوية الوزن</b><p>عناصر المستوى الواحد لا تتساوى في حجمها ولا جهدها. فقد تستغرق مهمة في موضع أضعاف ما تستغرقه مهمة في موضع آخر، فلا يُقاس العمل بعدّ العناصر.</p></li>
+</ul>
+</div></section>
 
 <section class="band" id="examples"><div class="wrap">
 <h2 class="rv">أمثلة عملية</h2>
@@ -567,6 +600,15 @@ function intro(){
     gsap.set('.rv:not(.hero .rv)',{opacity:0,y:28});
     ScrollTrigger.batch('.rv:not(.hero .rv)',{start:'top 88%',once:true,onEnter:b=>{const vis=b.filter(el=>el.getBoundingClientRect().bottom>0);gsap.set(b.filter(el=>!vis.includes(el)),{opacity:1,y:0});gsap.to(vis,{opacity:1,y:0,duration:.6,stagger:.06,ease:'power2.out'})}});
     gsap.from('.cats button',{opacity:0,x:16,duration:.4,stagger:.03,scrollTrigger:{trigger:'#browse',start:'top 75%',once:true}});
+    const cmp=document.querySelector('.cmp');
+    if(cmp){
+      const st=()=>({trigger:cmp,start:'top 86%',once:true});
+      cmp.querySelectorAll('line').forEach(l=>{const n=Math.hypot(l.x2.baseVal.value-l.x1.baseVal.value,l.y2.baseVal.value-l.y1.baseVal.value);gsap.set(l,{strokeDasharray:n,strokeDashoffset:n})});
+      gsap.from(cmp.querySelectorAll('circle'),{scale:0,transformOrigin:'50% 50%',duration:.4,stagger:.02,ease:'back.out(2)',scrollTrigger:st()});
+      gsap.to(cmp.querySelectorAll('.c1 line'),{strokeDashoffset:0,duration:.5,delay:.35,stagger:{amount:1.5},ease:'power1.out',scrollTrigger:st()});
+      gsap.to(cmp.querySelectorAll('.c2 line'),{strokeDashoffset:0,duration:.45,delay:.35,stagger:.07,ease:'power2.out',scrollTrigger:st()});
+      cmp.querySelectorAll('strong').forEach(el=>{const o={v:0},n=+el.dataset.n;gsap.to(o,{v:n,duration:1.8,delay:.35,ease:'power1.out',snap:{v:1},onUpdate:()=>el.textContent=o.v,onComplete:()=>el.textContent=n,scrollTrigger:st()})});
+    }
   });
   document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
   
@@ -664,7 +706,7 @@ function hdFx(){
     return()=>HD.removeEventListener('focusin',fi);
   });
 }
-const FILES={xlsx:['/_blob/b288a586008a518701919daf96db48ab','إطار-تصنيف-العمليات-PCF-في-القطاع-الخيري.xlsx'],pdf:['/_blob/87ac96a435f2a62a87a0ec511e406ec3','إطار-تصنيف-العمليات-PCF-في-القطاع-الخيري.pdf']};
+const FILES={xlsx:['/_blob/136ad541ec4846b0e65f1b08b0857daf','إطار-تصنيف-العمليات-PCF-في-القطاع-الخيري.xlsx'],pdf:['/_blob/3df3a49fd3276a27d1f145d635211715','إطار-تصنيف-العمليات-PCF-في-القطاع-الخيري.pdf']};
 (async()=>{try{
   let dl=null;try{dl=window.claude&&await claude.use('downloads')}catch(e){}
   const LOCAL={xlsx:'files/pcf-charity-ar.xlsx',pdf:'files/pcf-charity-ar.pdf'};
