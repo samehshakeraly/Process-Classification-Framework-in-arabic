@@ -300,7 +300,6 @@ html{scroll-behavior:auto}
 #lv::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;font-size:13.5px}
 }
-.rdh{margin-top:38px;font-size:21px}
 .readn{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
 .readn li{border-inline-start:4px solid var(--teal);padding:2px 18px 4px}
 .readn b{display:block;font:700 17px "Somar Sans",Tajawal,sans-serif;color:var(--slate);margin-bottom:4px}
@@ -323,12 +322,47 @@ html{scroll-behavior:auto}
 .cmp .c1 strong{color:light-dark(#b8605e,#EC8F8D)}
 .cmp .c2 strong{color:light-dark(#357f75,#5fbfb1)}
 .cmp small{display:block;font-size:12.5px;line-height:1.45;color:var(--mute)}
+#what .ih{margin-top:38px;font-size:21px}
+.lvl{list-style:none;margin:14px 0 0;padding:0;counter-reset:lv;background:var(--sf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lvl li{counter-increment:lv;display:grid;grid-template-columns:38px minmax(0,10.5rem) minmax(0,1fr) minmax(0,1.5fr) auto;gap:4px 16px;align-items:center;padding:13px 20px;border-top:1px solid var(--line)}
+.lvl li:first-child{border-top:0}
+.lvl li::before{content:counter(lv,arabic-indic);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--teal) 18%,transparent);font:800 16px "Somar Sans",Tajawal,sans-serif;color:var(--teal)}
+.lvl b{font:700 17px "Somar Sans",Tajawal,sans-serif;color:var(--slate)}
+.lvl em{font-style:normal;color:var(--mute);font-size:15px}
+.lvl a{color:var(--ink);text-decoration:none;font-size:15.5px}
+.lvl a:hover{text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:4px}
+.lvl code{font:700 13.5px "Somar Sans",Tajawal,sans-serif;color:var(--teal);direction:ltr;unicode-bidi:isolate;display:inline-block;margin-left:10px}
+.lvl small{font-size:13px;color:var(--mute);white-space:nowrap;text-align:end}
+@media(max-width:900px){
+.lvl li{grid-template-columns:38px minmax(0,1fr) auto;align-items:start;padding:14px 16px}
+.lvl li::before{grid-row:1/span 3}
+.lvl b{grid-column:2;grid-row:1}
+.lvl small{grid-column:3;grid-row:1;padding-top:4px}
+.lvl em{grid-column:2/-1;grid-row:2}
+.lvl a{grid-column:2/-1;grid-row:3}
+}
+.anat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.anat .ap{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:16px 20px 18px}
+.anat .ax{display:flex;align-items:center;min-height:66px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line);font:700 18px/1.5 "Somar Sans",Tajawal,sans-serif;color:var(--ink)}
+.anat code.ax{font-size:24px;color:var(--teal);direction:ltr;justify-content:flex-end}
+.anat .ax.dim{color:var(--mute);font-weight:500}
+.anat b{display:block;font:700 16px "Somar Sans",Tajawal,sans-serif;color:var(--slate);margin-bottom:2px}
+.anat em{display:block;font-style:normal;color:var(--mute);font-size:15px}
+@media(max-width:1000px){.anat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.anat{grid-template-columns:minmax(0,1fr)}.anat .ax{min-height:0}}
+.i3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px}
+.i3>div{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.i3 b{display:block;font:700 17px "Somar Sans",Tajawal,sans-serif;color:var(--slate);margin-bottom:4px}
+.i3 p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.i3{grid-template-columns:minmax(0,1fr)}}
+.src{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.src a{color:inherit}
 </style>
 </head>
 <body>
 <header><div class="wrap hw">
 <a class="brand" href="#top" aria-label="إطار تصنيف العمليات PCF في القطاع الخيري" title="إطار تصنيف العمليات PCF في القطاع الخيري">PCF</a>
-<nav class="hn" aria-label="أقسام الموقع"><a href="#map">الخريطة</a><a href="#about">عن الترجمة</a><a href="#guide">كيف تستخدمه</a><a href="#examples">أمثلة عملية</a><a href="#browse">تصفّح الإطار</a><a href="#dict">القاموس</a><a href="#annex">الملحق الخيري</a><a href="#license">الرخصة</a><i class="ind" aria-hidden="true"></i></nav>
+<nav class="hn" aria-label="أقسام الموقع"><a href="#map">الخريطة</a><a href="#what">التعريف</a><a href="#about">عن الترجمة</a><a href="#guide">كيف تستخدمه</a><a href="#examples">أمثلة عملية</a><a href="#browse">تصفّح الإطار</a><a href="#dict">القاموس</a><a href="#annex">الملحق الخيري</a><a href="#license">الرخصة</a><i class="ind" aria-hidden="true"></i></nav>
 <div class="ha">
 <div class="dd" id="dd" hidden><button class="hbtn" id="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg><span>تنزيل</span><svg class="cv" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
 <div class="ddm" id="ddm" role="menu" aria-label="ملفات التنزيل" hidden><button class="dli" role="menuitem" data-f="xlsx"><i>XLSX</i><b>ملف Excel</b><small>الإطار والقاموس والملحق في جدول واحد</small></button><button class="dli" role="menuitem" data-f="pdf"><i class="p">PDF</i><b>ملف PDF</b><small>النسخة العربية للقراءة والطباعة</small></button></div></div>
@@ -336,7 +370,7 @@ html{scroll-behavior:auto}
 </div>
 </div>
 <div class="mp" id="mp" hidden><div class="wrap">
-<div class="mpl"><a href="#map">الخريطة</a><a href="#about">عن الترجمة</a><a href="#guide">كيف تستخدمه</a><a href="#examples">أمثلة عملية</a><a href="#browse">تصفّح الإطار</a><a href="#dict">القاموس</a><a href="#annex">الملحق الخيري</a><a href="#license">الرخصة</a></div>
+<div class="mpl"><a href="#map">الخريطة</a><a href="#what">التعريف</a><a href="#about">عن الترجمة</a><a href="#guide">كيف تستخدمه</a><a href="#examples">أمثلة عملية</a><a href="#browse">تصفّح الإطار</a><a href="#dict">القاموس</a><a href="#annex">الملحق الخيري</a><a href="#license">الرخصة</a></div>
 </div></div>
 <div class="pg" id="pg" aria-hidden="true"></div>
 </header>
@@ -373,6 +407,38 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
+<section class="band" id="what"><div class="wrap">
+<h2 class="rv">التعريف بالإطار</h2>
+<p class="lead rv">إطار تصنيف العمليات PCF قائمة هرمية بما تؤديه المنظمات من أعمال، وضعتها <a target="_blank" rel="noopener" href="https://www.apqc.org/process-frameworks">APQC</a> لتكون لغة مشتركة تُسمّى بها العمليات وتُنظَّم ويُقارَن أداؤها. يقسم العمل إلى 13 فئة، وكل فئة تتفرع نزولاً حتى أدق المهام.</p>
+<h3 class="rv ih">خمسة مستويات، من العام إلى التفصيلي</h3>
+<ol class="lvl">
+<li class="rv"><b>الفئة</b><em>أوسع تقسيم لأعمال المنظمة</em><a href="#c-3"><code>3.0</code>تسويق المشاريع وتنمية الموارد</a><small>13 فئة</small></li>
+<li class="rv"><b>مجموعة العمليات</b><em>عمليات متقاربة الغرض داخل الفئة</em><a href="#e-3-1"><code>3.1</code>فهم الشرائح المستهدفة والمتبرعين والقدرات</a><small>74 مجموعة</small></li>
+<li class="rv"><b>العملية</b><em>عمل متكامل يُنتج نتيجة محددة</em><a href="#e-3-1-1"><code>3.1.1</code>أداء تحليل المعلومات عن المتبرعين والشرائح المستهدفة</a><small>362 عملية</small></li>
+<li class="rv"><b>النشاط</b><em>خطوة رئيسية في أداء العملية</em><a href="#e-3-1-1-1"><code>3.1.1.1</code>إجراء بحوث المتبرعين والشرائح المستهدفة</a><small>1357 نشاطاً</small></li>
+<li class="rv"><b>المهمة</b><em>جزء تفصيلي من النشاط</em><a href="#e-3-1-1-1-1"><code>3.1.1.1.1</code>فهم احتياجات المتبرعين وسلوكهم السابق</a><small>215 مهمة</small></li>
+</ol>
+<h3 class="rv ih">ما يحمله كل عنصر</h3>
+<div class="anat">
+<div class="ap rv"><code class="ax">3.3.5.3</code><b>الرقم الهرمي</b><em>يدل على موقع العنصر في الشجرة: الفئة 3، فالمجموعة 3، فالعملية 5، فالنشاط 3.</em></div>
+<div class="ap rv"><strong class="ax">تحليل معدلات انقطاع المتبرعين والاحتفاظ بهم</strong><b>الاسم</b><em>يصف العمل المؤدّى، وهو ما تُرجم وكُيّف في هذه النسخة.</em></div>
+<div class="ap rv"><code class="ax">10175</code><b>الرقم المرجعي</b><em>خمس خانات لا تتغير ولو تغيّر اسم العنصر بين القطاعات والمنظمات، وبه تُعقد المقارنة.</em></div>
+<div class="ap rv"><strong class="ax dim">تعريف وإحالات</strong><b>في نسخة Excel من الأصل</b><em>شرح لكل عنصر وإحالات إلى عناصر متصلة به. لم تُترجم بعد.</em></div>
+</div>
+<h3 class="rv ih">كيف تقرأ الإطار</h3>
+<ul class="readn">
+<li class="rv"><b>الترقيم تصنيف لا تسلسل</b><p>ترتيب العناصر في الإطار لا يعني ترتيب تنفيذها. فأنشطة العملية الواحدة تُؤدّى بالترتيب الذي يناسب الجهة، ولا يلزم البدء بأولها رقماً.</p></li>
+<li class="rv"><b>تصنيف لا خريطة سير</b><p>الإطار يسمّي العمليات ويبوّبها، ولا يرسم كيف ينتقل العمل بينها. خرائط سير العمل تُبنى فوقه، ومثال <a href="#examples">«رحلة تبرع واحد»</a> واحدة منها.</p></li>
+<li class="rv"><b>المستويات غير متساوية الوزن</b><p>عناصر المستوى الواحد لا تتساوى في حجمها ولا جهدها. فقد تستغرق مهمة في موضع أضعاف ما تستغرقه مهمة في موضع آخر، فلا يُقاس العمل بعدّ العناصر.</p></li>
+</ul>
+<div class="i3">
+<div class="rv"><b>فيمَ يُستعمل</b><p>في ثلاثة أغراض: تعريف العمليات وإدارتها، ومقارنة الأداء داخل الجهة ومع غيرها، وتنظيم الوثائق والمعرفة بحسب العمل. وعائد ذلك على الجهة الخيرية في القسم التالي.</p></div>
+<div class="rv"><b>نسخة عامة ونسخ قطاعية</b><p>النسخة العامة تصلح لأي منظمة، وهي التي تُرجمت هنا. وللإطار نسخ قطاعية تفصّل ما يخص قطاعاً بعينه وتُبقي الهيكل والأرقام المرجعية، فتبقى المقارنة ممكنة بين القطاعات.</p></div>
+<div class="rv"><b>صيغ الأصل وما يصحبه</b><p>تنشر APQC الأصل بصيغتين: ملف PDF للعرض، وملف Excel وهو الأشمل لأنه يحمل تعريف كل عنصر. ولكل فئة وثيقة تعاريف ومقاييس تقترح مؤشرات أداء بأرقام ثابتة.</p></div>
+</div>
+<p class="src rv">هذا التعريف بصياغة المترجم، استناداً إلى المواد التعريفية التي تنشرها APQC عن الإطار في <a target="_blank" rel="noopener" href="https://www.apqc.org/process-frameworks" dir="ltr">www.apqc.org/process-frameworks</a></p>
+</div></section>
+
 <section class="band val" id="value"><div class="wrap">
 <h2 class="rv">العائد المؤسسي من تطبيق الإطار</h2>
 <p class="lead rv">لا يحدد إطار تصنيف العمليات PCF طريقة أداء العمل. وظيفته أن يمنح كل عملية اسماً ورقماً ثابتين، تُبنى عليهما إدارتها وقياسها وتطويرها. وتجني الجهة التي تعتمده عائداً في سبعة جوانب:</p>
@@ -403,7 +469,7 @@ html{scroll-behavior:auto}
 </ul>
 <div class="side">
 <div class="card rv"><h3>بطاقة الإصدار</h3><dl>
-<dt>الإصدار</dt><dd>الأول (تحديث 1.3) — ديسمبر 2026</dd>
+<dt>الإصدار</dt><dd>الأول (تحديث 1.4) — ديسمبر 2026</dd>
 <dt>المصدر</dt><dd><span dir="ltr">APQC PCF Cross-Industry 8.0</span> (فبراير 2026)</dd>
 <dt>العناصر</dt><dd>2021 عنصراً في 13 فئة وخمسة مستويات</dd>
 <dt>الملحق</dt><dd>5 مجموعات عمليات — مسودة قيد المراجعة</dd>
@@ -413,6 +479,7 @@ html{scroll-behavior:auto}
 </dl></div>
 <div class="card rv waqf"><div class="wt">هذه الترجمة وقفٌ لله تعالى</div><div class="wd">تمّ إنجازها عبر استخدام أدوات الذكاء الاصطناعي<br>أحد مشاريع <b>سامح شاكر عبد العزيز</b> الخيرية</div><div class="wh" dir="ltr">@samehshakeraly</div></div>
 <div class="card rv"><h3>سجل الإصدارات</h3><ol class="log">
+<li><b>1.4 · 2 ديسمبر 2026</b><span>قسم «التعريف بالإطار»: المستويات الخمسة بمثال من الإطار، ما يحمله كل عنصر، كيف يُقرأ، ونسخ الأصل وصيغه.</span></li>
 <li><b>1.3 · 2 ديسمبر 2026</b><span>العنوان «إطار تصنيف العمليات PCF في القطاع الخيري»، قسم «العائد المؤسسي من تطبيق الإطار»، أمثلة عملية جديدة، فهرس وغلاف لملف PDF، وملاحظات «كيف تقرأ الإطار» وسياسة الإصدارات.</span></li>
 <li><b>1.2 · 2 ديسمبر 2026</b><span>رابط مباشر لكل عنصر وزر لنسخه برقمه، علامة «مكيّف» تُظهر المعنى الحرفي، بحث مرتب ويمكن حصره في فئة، وملف PDF للطباعة.</span></li>
 <li><b>1.1 · 2 ديسمبر 2026</b><span>تصحيح 199 عنصراً بعد مراجعة نقدية للترجمة، الملحق في الفهرس والبحث، قسم القاموس، وملف Excel بورقة الإسناد.</span></li>
@@ -431,12 +498,6 @@ html{scroll-behavior:auto}
 <div class="rv"><h3>تحكّم في العمق</h3><p>اعرض المستوى الذي تحتاجه، من الفئات حتى المهام التفصيلية.</p></div>
 <div class="rv"><h3>طبّق ما تعلّمته</h3><p>حمّل ملف Excel أو PDF، واربط عملياتك بالأرقام المرجعية الثابتة.</p></div>
 </div>
-<h3 class="rv rdh">كيف تقرأ الإطار</h3>
-<ul class="readn">
-<li class="rv"><b>الترقيم تصنيف لا تسلسل</b><p>ترتيب العناصر في الإطار لا يعني ترتيب تنفيذها. فأنشطة العملية الواحدة تُؤدّى بالترتيب الذي يناسب الجهة، ولا يلزم البدء بأولها رقماً.</p></li>
-<li class="rv"><b>تصنيف لا خريطة سير</b><p>الإطار يسمّي العمليات ويبوّبها، ولا يرسم كيف ينتقل العمل بينها. خرائط سير العمل تُبنى فوقه، ومثال <a href="#examples">«رحلة تبرع واحد»</a> واحدة منها.</p></li>
-<li class="rv"><b>المستويات غير متساوية الوزن</b><p>عناصر المستوى الواحد لا تتساوى في حجمها ولا جهدها. فقد تستغرق مهمة في موضع أضعاف ما تستغرقه مهمة في موضع آخر، فلا يُقاس العمل بعدّ العناصر.</p></li>
-</ul>
 </div></section>
 
 <section class="band" id="examples"><div class="wrap">
@@ -682,7 +743,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   const id=a.getAttribute('href').slice(1);if(!/^[a-z]+$/.test(id))return;const t=document.getElementById(id);if(!t&&id!=='top')return;
   e.preventDefault();const k=SEC.indexOf(t);if(k>=0){lock=true;mark(k)}
   scTo(id==='top'?null:t,()=>{if(id!=='top'&&location.hash!=='#'+id)location.hash=id});});
-const SEC=['map','about','guide','examples','browse','dict','annex','license'].map(id=>document.getElementById(id));
+const SEC=['map','what','about','guide','examples','browse','dict','annex','license'].map(id=>document.getElementById(id));
 function spy(){if(lock)return;const line=innerHeight*.4;let i=0;SEC.forEach((el,k)=>{if(el.getBoundingClientRect().top<=line)i=k});
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=SEC.length-1;if(i!==cur)mark(i)}
 document.addEventListener('click',e=>{if(dOpen&&!e.target.closest('#dd'))drop(false)});
@@ -706,7 +767,7 @@ function hdFx(){
     return()=>HD.removeEventListener('focusin',fi);
   });
 }
-const FILES={xlsx:['/_blob/136ad541ec4846b0e65f1b08b0857daf','إطار-تصنيف-العمليات-PCF-في-القطاع-الخيري.xlsx'],pdf:['/_blob/3df3a49fd3276a27d1f145d635211715','إطار-تصنيف-العمليات-PCF-في-القطاع-الخيري.pdf']};
+const FILES={xlsx:['/_blob/07dd7a9d5719c41dc0ccbd03db71fa1d','إطار-تصنيف-العمليات-PCF-في-القطاع-الخيري.xlsx'],pdf:['/_blob/0c52a175237e0054de3a432aba444528','إطار-تصنيف-العمليات-PCF-في-القطاع-الخيري.pdf']};
 (async()=>{try{
   let dl=null;try{dl=window.claude&&await claude.use('downloads')}catch(e){}
   const LOCAL={xlsx:'files/pcf-charity-ar.xlsx',pdf:'files/pcf-charity-ar.pdf'};
